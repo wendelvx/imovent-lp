@@ -15,7 +15,7 @@ import Features from './components/landing/Features';
 import Pricing from './components/landing/Pricing';
 import FaqCTA from './components/landing/FaqCTA';
 
-// Seus novos componentes de página
+// Componentes de Páginas Legais
 import TermsOfUse from './pages/TermsOfUse';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 
@@ -28,7 +28,9 @@ const LandingPage = () => (
     {/* ETAPA 2: A Identificação */}
     <AgitacaoDor />
     
-    {/* ETAPA 3: A Prova de Poder */}
+    {/* 🔥 O MOMENTO WOW: A Cura Imediata para a Dor Operacional */}
+    
+    {/* ETAPA 3: A Prova de Poder (Justificativa Lógica) */}
     <div id="solucao">
       <EngineCustomization />
       <LeadDossier />
