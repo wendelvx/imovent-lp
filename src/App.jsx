@@ -14,6 +14,7 @@ import GovernanceSecurity from './components/landing/GovernanceSecurity';
 import Features from './components/landing/Features';
 import Pricing from './components/landing/Pricing';
 import FaqCTA from './components/landing/FaqCTA';
+import SilentAI from './components/landing/SilentAI';
 
 // Componentes de Páginas Legais
 import TermsOfUse from './pages/TermsOfUse';
@@ -39,6 +40,7 @@ const LandingPage = () => (
     
     {/* ETAPA 4: A Escala */}
     <section id="funcionalidades">
+      <SilentAI/>
       <Features />
     </section>
     
