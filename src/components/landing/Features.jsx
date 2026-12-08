@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   MessageCircle, Zap, Wand2, ArrowRight, Plus, CheckSquare, Globe, 
@@ -21,8 +22,11 @@ const popIn = {
   visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
 };
 
-export default function Features() {
+export default function Features({ mode = 'all' }) {
   const [activeSite, setActiveSite] = useState(0);
+
+  const showWhatsapp = mode === 'all' || mode === 'whatsapp';
+  const showVitrine = mode === 'all' || mode === 'vitrine';
   
   const sites = [
     "/executive-hero.webp",
@@ -34,23 +38,26 @@ export default function Features() {
   const prevSite = () => setActiveSite((prev) => (prev - 1 + sites.length) % sites.length);
 
   return (
-    <section className="bg-white py-32 px-6 lg:px-12 relative overflow-hidden border-b border-slate-200">
+    <section className={`bg-white ${mode === 'all' ? 'py-32' : 'py-20 md:py-24'} px-6 lg:px-12 relative overflow-hidden border-b border-slate-200`}>
       
       {/* Título de Comando */}
-      <div className="max-w-6xl mx-auto mb-32 text-center">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="text-[11px] font-[800] text-indigo-700 uppercase tracking-[0.3em] mb-4">Ferramentas que trabalham por você</h2>
-          <h3 className="text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tighter">
-            A infraestrutura que <span className="text-indigo-600">organiza a casa</span> e acelera as vendas.
-          </h3>
-        </motion.div>
-      </div>
+      {mode === 'all' && (
+        <div className="max-w-6xl mx-auto mb-32 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="text-[11px] font-[800] text-indigo-700 uppercase tracking-[0.3em] mb-4">Ferramentas que trabalham por você</h2>
+            <h3 className="text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tighter">
+              A infraestrutura que <span className="text-indigo-600">organiza a casa</span> e acelera as vendas.
+            </h3>
+          </motion.div>
+        </div>
+      )}
 
-      <div className="max-w-6xl mx-auto flex flex-col gap-32 lg:gap-40">
+      <div className="max-w-6xl mx-auto flex flex-col gap-24 lg:gap-32">
         
         {/* ==========================================
             1. EXTENSÃO WEB (PC) - Produtividade na Mesa
         ========================================== */}
+        {showWhatsapp && (
         <motion.div id="crm-engine" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           <motion.div variants={fadeInUp} className="order-2 lg:order-1">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border-2 border-emerald-200 shadow-[2px_2px_0px_0px_rgba(16,185,129,0.2)] mb-6">
@@ -147,10 +154,12 @@ export default function Features() {
             <div className="absolute inset-0 bg-dotted-pattern opacity-30 pointer-events-none"></div>
           </motion.div>
         </motion.div>
+        )}
 
         {/* ==========================================
             1.5 ASSISTENTE DE BOLSO (RUA/MOBILE) - Mobilidade
         ========================================== */}
+        {showWhatsapp && (
         <motion.div id="pocket-assistant" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeInUp} className="w-full">
           <div className="bg-white rounded-3xl border-2 border-slate-200 shadow-sm p-8 lg:p-12">
             
@@ -239,10 +248,12 @@ export default function Features() {
             </div>
           </div>
         </motion.div>
+        )}
 
         {/* ==========================================
             2. VITRINE DIGITAL
         ========================================== */}
+        {showVitrine && (
         <motion.div id="vitrine-digital" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center lg:flex-row-reverse">
           <motion.div variants={fadeInUp} className="lg:order-2">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-amber-50 border-2 border-amber-200 shadow-[2px_2px_0px_0px_rgba(245,158,11,0.2)] mb-6">
@@ -318,10 +329,12 @@ export default function Features() {
             <div className="absolute inset-0 bg-dotted-pattern opacity-50 pointer-events-none"></div>
           </motion.div>
         </motion.div>
+        )}
 
         {/* ==========================================
             3. AUTOMAÇÕES
         ========================================== */}
+        {showVitrine && (
         <motion.div id="automacoes" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           <motion.div variants={fadeInUp}>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-rose-50 border-2 border-rose-200 shadow-[2px_2px_0px_0px_rgba(225,29,72,0.2)] mb-6">
@@ -334,9 +347,12 @@ export default function Features() {
             <p className="text-lg text-slate-600 leading-relaxed font-medium mb-8">
               Seu tempo deve ser gasto fechando negócios, não fazendo tarefas repetitivas. Use nosso sistema para anunciar no <strong>Facebook Marketplace com um clique</strong> e crie artes prontas para o Instagram direto na plataforma — sem complicação.
             </p>
-            <button className="flex items-center gap-3 text-indigo-700 font-[800] uppercase tracking-wide text-sm group hover:text-indigo-900 transition-colors">
-              Descobrir as Automações <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-            </button>
+            <Link
+              to="/planos"
+              className="inline-flex items-center gap-3 text-indigo-700 font-[800] uppercase tracking-wide text-sm group hover:text-indigo-900 transition-colors"
+            >
+              Ver Planos com Automações <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+            </Link>
           </motion.div>
           
           <motion.div variants={fadeInUp} className="bg-slate-50 border-2 border-slate-900 p-8 shadow-solid-premium relative">
@@ -374,13 +390,15 @@ export default function Features() {
             </div>
           </motion.div>
         </motion.div>
+        )}
 
       </div>
 
       {/* ==========================================
           O MANIFESTO OPERACIONAL (Ponte p/ Pricing)
       ========================================== */}
-      <div className="mt-32 mb-16 max-w-4xl mx-auto text-center px-6 relative z-10">
+      {showVitrine && (
+      <div className="mt-24 mb-8 max-w-4xl mx-auto text-center px-6 relative z-10">
         <h2 className="text-4xl lg:text-5xl font-extrabold text-slate-950 mb-8 tracking-tighter leading-[1.1]">
           Parece que o sistema foi desenhado sob medida para a rotina do corretor?
         </h2>
@@ -397,6 +415,7 @@ export default function Features() {
           Cada detalhe da plataforma existe para resolver problemas que <strong className="font-extrabold text-slate-950">quem nunca vendeu imóvel simplesmente não vê.</strong>
         </p>
       </div>
+      )}
 
     </section>
   );

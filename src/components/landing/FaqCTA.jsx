@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight, Zap, ShieldCheck, Clock, MessageCircle } from 'lucide-react';
 
-export default function FaqCTA() {
+export default function FaqCTA({ showFaq = true }) {
   const [openFaq, setOpenFaq] = useState(null);
 
   const toggleFaq = (index) => {
@@ -29,10 +29,11 @@ export default function FaqCTA() {
   ];
 
   return (
-    <section className="bg-white py-32 px-6 lg:px-12 relative border-b-2 border-slate-900">
+    <section className={`bg-white ${showFaq ? 'py-24 md:py-32' : 'py-20 md:py-24'} px-6 lg:px-12 relative border-b-2 border-slate-900`}>
       
       {/* FAQ Section: Respostas Claras e Amigáveis */}
-      <div className="max-w-3xl mx-auto mb-32">
+      {showFaq && (
+      <div className="max-w-3xl mx-auto mb-28">
         <motion.div 
           initial={{ opacity: 0, y: 20 }} 
           whileInView={{ opacity: 1, y: 0 }} 
@@ -93,6 +94,7 @@ export default function FaqCTA() {
           ))}
         </div>
       </div>
+      )}
 
       {/* Mega-Bloco CTA Final: O Convite Final Seguro e Acolhedor */}
       <div className="max-w-5xl mx-auto">

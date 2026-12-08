@@ -1,79 +1,58 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 // Componentes Globais
 import NavBar from './components/landing/NavBar';
 import Footer from './components/landing/Footer';
 
-// Componentes da Landing Page
-import Hero from './components/landing/Hero';
-import AgitacaoDor from './components/landing/AgitacaoDor';
-import EngineCustomization from './components/landing/EngineCustomization';
-import LeadDossier from './components/landing/LeadDossier';
-import GovernanceSecurity from './components/landing/GovernanceSecurity';
-import Features from './components/landing/Features';
-import Pricing from './components/landing/Pricing';
-import FaqCTA from './components/landing/FaqCTA';
-import SilentAI from './components/landing/SilentAI';
+// Páginas da Landing Page (Abas Dedicadas)
+import HomePage from './pages/HomePage';
+import CrmPage from './pages/CrmPage';
+import IaWhatsappPage from './pages/IaWhatsappPage';
+import VitrinePage from './pages/VitrinePage';
+import PlanosPage from './pages/PlanosPage';
 
-// Componentes de Páginas Legais
+// Páginas Legais
 import TermsOfUse from './pages/TermsOfUse';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 
-// 1. Criamos um componente para agrupar a estrutura da Landing Page
-const LandingPage = () => (
-  <>
-    {/* ETAPA 1: O Gancho */}
-    <Hero />
-    
-    {/* ETAPA 2: A Identificação */}
-    <AgitacaoDor />
-    
-    {/* 🔥 O MOMENTO WOW: A Cura Imediata para a Dor Operacional */}
-    
-    {/* ETAPA 3: A Prova de Poder (Justificativa Lógica) */}
-    <div id="solucao">
-      <EngineCustomization />
-      <LeadDossier />
-      <GovernanceSecurity />
-    </div>
-    
-    {/* ETAPA 4: A Escala */}
-    <section id="funcionalidades">
-      <SilentAI/>
-      <Features />
-    </section>
-    
-    {/* ETAPA 5: O Valor */}
-    <section id="precos">
-      <Pricing />
-    </section>
-    
-    {/* ETAPA 6: Quebra de Objeções */}
-    <FaqCTA />
-  </>
-);
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   return (
     <Router>
-      <main className="font-sans text-slate-900 bg-slate-50 selection:bg-indigo-600 selection:text-white overflow-x-hidden">
-        
-        {/* A NavBar fica fora do Routes para aparecer em todas as páginas */}
+      <ScrollToTop />
+      <main className="font-sans text-slate-900 bg-slate-50 selection:bg-indigo-600 selection:text-white overflow-x-hidden min-h-screen flex flex-col">
+        {/* NavBar fixa com abas em todas as rotas */}
         <NavBar />
-        
-        <Routes>
-          {/* Rota Raiz: Carrega toda a estrutura da Landing Page */}
-          <Route path="/" element={<LandingPage />} />
-          
-          {/* Rotas Jurídicas */}
-          <Route path="/termos" element={<TermsOfUse />} />
-          <Route path="/privacidade" element={<PrivacyPolicy />} />
-        </Routes>
-        
-        {/* O Footer também fica fixo na base de qualquer rota selecionada */}
+
+        <div className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/crm" element={<CrmPage />} />
+            <Route path="/ia-whatsapp" element={<IaWhatsappPage />} />
+            <Route path="/vitrine" element={<VitrinePage />} />
+            <Route path="/planos" element={<PlanosPage />} />
+
+            {/* Rotas Jurídicas */}
+            <Route path="/termos" element={<TermsOfUse />} />
+            <Route path="/privacidade" element={<PrivacyPolicy />} />
+
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+
+        {/* Footer global */}
         <Footer />
-        
       </main>
     </Router>
   );

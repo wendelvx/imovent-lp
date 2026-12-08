@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   ArrowRight, CheckCircle2, LayoutDashboard, Zap, 
@@ -59,14 +60,21 @@ export default function Hero() {
 </motion.p>
           
           <motion.div variants={fadeInUp} className="w-full sm:w-auto flex flex-col items-start gap-5">
-           <a 
-            href="https://app.imovent.com.br/register"
-           
-          >
-           <button className="group flex items-center justify-center gap-3 bg-indigo-950 text-white px-10 py-5 font-black text-lg w-full sm:w-auto shadow-xl shadow-indigo-900/20 hover:bg-indigo-900 hover:-translate-y-0.5 transition-all rounded-xl">
-              Organizar Minhas Vendas Agora
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button></a>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <a
+                href="https://app.imovent.com.br/register"
+                className="group flex items-center justify-center gap-3 bg-indigo-950 text-white px-8 py-4.5 font-black text-base lg:text-lg w-full sm:w-auto shadow-xl shadow-indigo-900/20 hover:bg-indigo-900 hover:-translate-y-0.5 transition-all rounded-xl"
+              >
+                Organizar Minhas Vendas Agora
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </a>
+              <Link
+                to="/planos"
+                className="flex items-center justify-center gap-2 bg-white text-slate-900 border-2 border-slate-200 hover:border-indigo-600 hover:text-indigo-600 px-6 py-4.5 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all w-full sm:w-auto"
+              >
+                Ver Planos
+              </Link>
+            </div>
             
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 mt-2">
               <div className="flex items-center gap-2 text-xs text-slate-700 font-[800] uppercase tracking-wider">
